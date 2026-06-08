@@ -14,12 +14,7 @@ function NavLink({
   const active = path === href;
 
   return (
-    <Link
-      href={href}
-      className={
-        active ? 'font-semibold underline' : 'text-gray-600 hover:text-black'
-      }
-    >
+    <Link href={href} className={active ? 'nav-link active' : 'nav-link'}>
       {children}
     </Link>
   );
@@ -27,12 +22,12 @@ function NavLink({
 
 export default function Header() {
   return (
-    <header className="border-b bg-white px-4 py-3">
-      <div className="mx-auto flex max-w-4xl items-center justify-between">
-        <Link href="/" className="text-lg font-bold">
+    <header className="site-header">
+      <div className="header-inner">
+        <Link href="/" className="logo">
           FE_day6-7
         </Link>
-        <nav className="flex gap-5 text-sm">
+        <nav className="site-nav">
           <NavLink href="/">Home</NavLink>
           <NavLink href="/countries">Countries</NavLink>
           <NavLink href="/map">Map</NavLink>

@@ -95,5 +95,5 @@ export default function CountryMap({ data }: { data: CountryItem[] }) {
       .animate({ center: fromLonLat([lng, lat]), zoom, duration: 350 });
   }, [center, zoom]);
 
-  return <div ref={elRef} className="h-[500px] w-full border" />;
+  return <div ref={elRef} className="map-container" />;
 }

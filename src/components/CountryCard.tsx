@@ -13,37 +13,33 @@ function pop(n: number) {
 export default function CountryCard({ country }: { country: CountryItem }) {
   const selected = useCountryStore((s) => s.selected);
   const pickCountry = useCountryStore((s) => s.pickCountry);
+  const isSelected = selected?.id === country.id;
 
   return (
-    <article
-      className={`border p-3 ${selected?.id === country.id ? 'border-blue-500 bg-blue-50' : 'border-gray-200'}`}
-    >
+    <article className={`country-card${isSelected ? ' selected' : ''}`}>
       <button
         type="button"
-        className="w-full text-left"
+        className="country-card-btn"
         onClick={() => pickCountry(country)}
       >
-        <div className="flex gap-3">
+        <div className="country-card-body">
           <Image
             src={country.flag}
             alt=""
             width={44}
             height={30}
-            className="border object-cover"
+            className="country-flag"
           />
           <div>
-            <h3 className="font-medium">{country.name}</h3>
-            <p className="text-sm text-gray-600">
+            <h3 className="country-name">{country.name}</h3>
+            <p className="country-meta">
               {country.capital} · {country.region}
             </p>
-            <p className="text-xs text-gray-500">{pop(country.population)}</p>
+            <p className="country-pop">{pop(country.population)}</p>
           </div>
         </div>
       </button>
-      <Link
-        href="/map"
-        className="mt-2 inline-block text-xs text-blue-700 underline"
-      >
+      <Link href="/map" className="text-link card-map-link">
         view on map
       </Link>
     </article>

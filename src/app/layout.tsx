@@ -16,10 +16,10 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className="bg-gray-50 text-gray-900">
+      <body>
         <AppProviders>
           <Header />
-          <main className="mx-auto max-w-4xl p-4">{children}</main>
+          <main>{children}</main>
         </AppProviders>
       </body>
     </html>

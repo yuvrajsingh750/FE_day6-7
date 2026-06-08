@@ -19,22 +19,22 @@ export default function MapPage() {
 
   return (
     <>
-      <div className="mb-3 flex items-center justify-between">
-        <h1 className="text-2xl font-bold">Map</h1>
-        <div className="space-x-2 text-sm">
+      <div className="page-toolbar">
+        <h1 className="page-title">Map</h1>
+        <div className="toolbar-actions">
           <button
             type="button"
-            className="border px-2 py-1"
+            className="btn"
             onClick={() => setPanelOpen(!panelOpen)}
           >
             toggle info
           </button>
-          <button type="button" className="border px-2 py-1" onClick={resetMap}>
+          <button type="button" className="btn" onClick={resetMap}>
             reset view
           </button>
           <button
             type="button"
-            className="border px-2 py-1"
+            className="btn"
             onClick={() => {
               clearAll();
               setSelected(null);
@@ -47,28 +47,24 @@ export default function MapPage() {
 
       {isLoading && <p>loading map data...</p>}
       {isError && (
-        <button
-          type="button"
-          className="text-red-600 underline"
-          onClick={() => refetch()}
-        >
+        <button type="button" className="btn-link" onClick={() => refetch()}>
           couldnt load countries, click to retry
         </button>
       )}
 
       {!isLoading && !isError && (
-        <div className="grid gap-4 md:grid-cols-[1fr_260px]">
+        <div className="map-layout">
           <CountryMap data={forMap} />
           {panelOpen && (
-            <div className="border p-3 text-sm">
+            <div className="info-panel">
               {!selected ? (
-                <p className="text-gray-500">
+                <p className="muted">
                   click a marker or pick one from the list
                 </p>
               ) : (
                 <>
-                  <h2 className="text-base font-semibold">{selected.name}</h2>
-                  <p className="mt-2">Capital: {selected.capital}</p>
+                  <h2>{selected.name}</h2>
+                  <p>Capital: {selected.capital}</p>
                   <p>Region: {selected.region}</p>
                   <p>Pop: {pop(selected.population)}</p>
                   {selected.latlng && (

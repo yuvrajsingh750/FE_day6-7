@@ -17,11 +17,11 @@ export default function CountriesPage() {
 
   return (
     <>
-      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-bold">Countries</h1>
-        <div className="flex gap-2">
+      <div className="page-toolbar">
+        <h1 className="page-title">Countries</h1>
+        <div className="toolbar-actions">
           <input
-            className="border px-2 py-1 text-sm"
+            type="search"
             placeholder="search..."
             value={search}
             onChange={(e) => {
@@ -29,11 +29,7 @@ export default function CountriesPage() {
               setLimit(24);
             }}
           />
-          <button
-            type="button"
-            className="border px-2 py-1 text-sm"
-            onClick={clearAll}
-          >
+          <button type="button" className="btn" onClick={clearAll}>
             clear
           </button>
         </div>
@@ -41,9 +37,9 @@ export default function CountriesPage() {
 
       {isLoading && <p>loading...</p>}
       {isError && (
-        <p className="text-red-600">
+        <p className="error-text">
           failed to fetch.{' '}
-          <button type="button" className="underline" onClick={() => refetch()}>
+          <button type="button" className="btn-link" onClick={() => refetch()}>
             retry
           </button>
           {error instanceof Error ? ` (${error.message})` : null}
@@ -52,7 +48,7 @@ export default function CountriesPage() {
 
       {!isLoading && !isError && shown.length === 0 && <p>nothing found</p>}
 
-      <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-3">
+      <div className="country-grid">
         {shown.map((c) => (
           <CountryCard key={c.id} country={c} />
         ))}
@@ -61,7 +57,7 @@ export default function CountriesPage() {
       {limit < countries.length && (
         <button
           type="button"
-          className="mt-4 border px-3 py-1 text-sm"
+          className="btn show-more"
           onClick={() => setLimit((n) => n + 24)}
         >
           show more
